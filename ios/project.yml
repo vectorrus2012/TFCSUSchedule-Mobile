@@ -1,0 +1,70 @@
+name: TFCSUSchedule
+options:
+  developmentLanguage: ru
+  deploymentTarget:
+    iOS: "17.0"
+    watchOS: "10.0"
+settings:
+  base:
+    SWIFT_VERSION: 5.0
+    CODE_SIGN_STYLE: Automatic
+targets:
+  TFCSUSchedule:
+    type: application
+    platform: iOS
+    sources:
+      - TFCSUSchedule
+    dependencies:
+      - target: TFCSUScheduleWatch
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ru.tfcsu.schedule
+        PRODUCT_NAME: TFCSUSchedule
+        INFOPLIST_FILE: TFCSUSchedule/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CURRENT_PROJECT_VERSION: 8
+        MARKETING_VERSION: 2.5.0
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME: AccentColor
+        SUPPORTS_MACCATALYST: NO
+    scheme: {}
+
+  TFCSUScheduleWatch:
+    type: application
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources:
+      - path: TFCSUScheduleWatch
+      - path: TFCSUSchedule/Models.swift
+      - path: TFCSUSchedule/APIClient.swift
+      - path: TFCSUSchedule/ScheduleStore.swift
+      - path: TFCSUSchedule/NotificationManager.swift
+      - path: TFCSUSchedule/ScheduleSnapshot.swift
+    info:
+      path: TFCSUScheduleWatch/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: ru
+        CFBundleDisplayName: Расписание ТФ ЧелГУ
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        WKCompanionAppBundleIdentifier: ru.tfcsu.schedule
+        WKApplication: true
+        WKRunsIndependentlyOfCompanionApp: true
+        NSAppTransportSecurity:
+          NSExceptionDomains:
+            tfcsu.ru:
+              NSIncludesSubdomains: false
+              NSTemporaryExceptionAllowsInsecureHTTPLoads: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ru.tfcsu.schedule.watchkitapp
+        PRODUCT_NAME: TFCSUScheduleWatch
+        GENERATE_INFOPLIST_FILE: NO
+        CURRENT_PROJECT_VERSION: 8
+        MARKETING_VERSION: 2.5.0
+        TARGETED_DEVICE_FAMILY: 4
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME: AccentColor
+        SKIP_INSTALL: YES
+    scheme: {}
